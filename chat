@@ -1,0 +1,146 @@
+#importarndo librerias
+import tkinter as tk # permite crear la interfaz gráfica
+from datetime import datetime # permite obtener hora y fecha actual
+import random
+ 
+#creando la ventana gráfica
+ventana = tk.Tk()
+ventana.title("Chat App 💎")
+ventana.geometry("420x550")
+ventana.configure(bg="#0f172a")
+ 
+#Area de chat
+chat_area = tk.Text(
+    ventana,
+    state = "disabled",
+    wrap= "word",
+    bg = "#203158",
+    fg = "white",
+    font=("Arial", 11),
+    bd= 0 
+)
+chat_area.pack(padx=10, pady=10, fill="both", expand=True)
+ 
+# Colores de mensajes tipo chat
+chat_area.tag_config("usuario", foreground="black", background="#D1FE7C",
+                justify="right", lmargin1 =100, rmargin = 10)
+ 
+chat_area.tag_config("bot", foreground="black", background="#927AFF",
+                justify="right", lmargin1 =10, rmargin = 100)
+ 
+#Mostar mensajes
+def mostrar_mensaje(remitente, mensaje):
+    chat_area.config(state="normal")
+    if remitente == "Tú":
+       chat_area.insert("end", f"\n{mensaje} \n", "usuario") 
+    else:
+        chat_area.insert("end", f"\n{mensaje} \n", "bot") 
+ 
+    chat_area.config(state="disabled")
+    chat_area.see("end")
+ 
+#mostrar_mensaje("Tú", "Hola bot")
+#mostrar_mensaje("Bot", "Hola, en que puedo ayudarte?")
+
+#respuesta del bot
+def responder(mensaje):
+    mensaje = mensaje.lower()
+
+    #saludos
+    if 'hola' in mensaje:
+        respuesta = 'como estas?'
+
+    elif 'cómo estás' in mensaje or 'como estas' in mensaje:
+        respuesta = 'bien, gracias'
+
+    elif 'que haces' in mensaje or 'qué haces' in mensaje or 'que haces?' in mensaje or 'qué haces?' in mensaje:
+        respuesta = 'esperando que me pidas ayuda!'
+
+    elif 'quien eres' in mensaje or 'quién eres' in mensaje or 'quien eres?' in mensaje or 'quién eres?' in mensaje or 'Quién eres' in mensaje or 'Quién eres?' in mensaje:
+        responder = 'soy tu asistente virtual para ayudarte'
+
+    elif 'hora' in mensaje:
+        respuesta = datetime.now().strftime('son las %H:%M')
+
+    elif 'fecha' in mensaje:
+        respuesta = datetime.now().strftime('hoy es %d/%m/%Y')
+        
+    elif 'dia' in mensaje:
+        respuesta = datetime.now().strftime('hoy es %A')
+
+    elif 'python' in mensaje or 'Que es python' in mensaje:
+        respuesta = 'Python es un lenguaje de programación de alto nivel de propósito general, reconocido por su sintaxis sencilla y legible, similar al inglés. Es de código abierto, versátil, ideal para desarrollo web, ciencia de datos, inteligencia artificial y automatización de tareas.'
+
+    elif 'quimica' in mensaje or 'Que es la quimica' in mensaje or 'que es la quimica?' in mensaje:
+        respuesta = 'es la ciencia natural que estudia la composición, estructura, propiedades y transformaciones de la materia, así como los intercambios de energía que ocurren en estos.'
+
+    elif 'biologia' in mensaje or 'Que es la biologia' in mensaje:
+        respuesta = 'La biología es la ciencia natural que estudia la vida y los organismos vivos. Abarca desde la estructura molecular (ADN, células) hasta la evolución, funcionamiento, crecimiento, distribución y relaciones de los seres vivos con su entorno.'
+
+    elif 'no me siento bien' in mensaje or 'triste' in mensaje:
+        respuesta = 'tranquilo, le pasa a todos. Ya te pasara algo bueno pronto'
+
+    elif 'enojado' in mensaje or 'mal' in mensaje:
+        respuesta = 'no te procupes por ello, seguro que para mañana ya no tendra importancia.'
+
+    elif 'historia' in mensaje or 'cuento' in mensaje:
+        respuesta = 'Érase una vez un pequeño pueblo escondido entre montañas de color violeta, donde las casas tenían techos de chocolate y las ventanas eran de caramelo macizo. Allí vivía una niña muy curiosa llamada Lucía, quien cada noche soñaba con descubrir de dónde venían las estrellas fugaces. Un día, mientras paseaba por el bosque susurrante, encontró un mapa dibujado sobre una hoja de arce seca que conducía al "Árbol de los Susurros". Siguiendo el camino, se topó con un pequeño zorro con bufanda azul que, en lugar de ladrar, le recitó un poema sobre el valor de la curiosidad. El zorro le dijo: "El secreto no está en el mapa, sino en mirar al cielo cuando el sol se despide". Lucía entendió que las estrellas no venían de un lugar físico, sino que eran destellos de los sueños de la gente que se iluminaban al descansar. Desde entonces, Lucía nunca dejó de mirar al cielo y cada noche, al cerrar los ojos, ayudaba a encender una pequeña estrella en el firmamento. Y colorín colorado, este cuento soñado se ha acabado.'
+
+    elif 'presidente' in mensaje:
+        respuesta = 'El primer presidente de la República Argentina fue Bernardino Rivadavia. Asumió el cargo el 8 de febrero de 1826, designado por el Congreso General tras la necesidad de un mando centralizado durante la guerra contra el Imperio del Brasil.'
+
+    elif 'consejo' in mensaje:
+        respuesta = 'no compres cryptos'
+
+    else:
+        respuesta = 'no te entiendo'
+
+    mostrar_mensaje('bot',respuesta)
+
+#enviar mensaje
+
+def enviar():
+    mensaje = entrada.get()
+    if mensaje == '':
+        return
+    mostrar_mensaje('Tú', mensaje)
+    entrada.delete(0, 'end')
+    responder(mensaje)
+    
+#frame inferior
+frame = tk.Frame(ventana, bg = "#40A0D8")
+frame.pack(fill = 'x', padx = 10, pady = 10)
+
+#creando el campo de entrada
+entrada = tk.Entry(
+    frame,
+    font = ('Arial', 12),
+    bg = '#373737',
+    fg = 'white',
+    insertbackground = 'white',
+    bd = 0
+
+)
+entrada.pack(side = 'left', fill = 'x', expand = True, padx = (0,10), ipady= 6)
+
+#creando el boton
+boton = tk.Button(
+    frame,
+    text = 'send',
+    command = enviar,
+    bg = "#F0E4E4",
+    fg = "#CE3E1A",
+    font = ('Arial', 11, 'bold'),
+    bd = 0,
+    padx = 10,
+    pady = 5,
+
+)
+boton.pack(side = 'right')
+
+#tecla enter
+entrada.bind('<Return>', lambda event: enviar())
+
+
+
+ventana.mainloop()
